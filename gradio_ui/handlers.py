@@ -60,10 +60,10 @@ def predict(image, model_name: str, category: str):
         category: Selected category
     
     Returns:
-        Tuple of (visualization_image, anomaly_score_text, status_text)
+        Tuple of (visualization_image, result_text)
     """
     if image is None:
-        return None, "⚠️ Please upload an image", ""
+        return None, "⚠️ Please upload an image"
     
     try:
         # Save temp image if needed

@@ -62,7 +62,7 @@ def run_inference(image_path: str, category: str = "bottle", model_name: str = "
     results = {"image_path": image_path, "category": category, "model": model_name}
     
     for batch in predictions:
-        results["anomaly_score"] = float(batch.pred_score[0].cpu().numpy()) if batch.pred_score is not None else None
+        results["anomaly_score"] = batch.pred_score[0].cpu().item() if batch.pred_score is not None else None
         results["anomaly_map"] = batch.anomaly_map[0].cpu().numpy() if batch.anomaly_map is not None else None
         results["pred_mask"] = batch.pred_mask[0].cpu().numpy() if batch.pred_mask is not None else None
         break
